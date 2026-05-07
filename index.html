@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Simulation Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Leaflet for basemap tiles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <!-- D3.js for census tract rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="title-block">
+      <span class="title-label">Spatial Simulation Dashboard</span>
+      <span class="subtitle-label">Census Tract State Visualization · Mankato, MN</span>
+    </div>
+    <div class="status-block">
+      <span class="status-dot"></span>
+      <span id="status-text">Initializing…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Left panel: controls + legend -->
+    <aside class="panel-left">
+
+      <section class="control-section">
+        <p class="section-heading">Map Style</p>
+        <select id="map-style-select">
+          <option value="voyager">Illustrated (default)</option>
+          <option value="satellite">Satellite</option>
+        </select>
+      </section>
+
+      <section class="control-section">
+        <label class="param-label">
+          Parameter &nbsp;<span class="param-sym">β</span>
+        </label>
+        <div class="slider-row">
+          <input
+            type="range"
+            id="beta-slider"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+          />
+        </div>
+        <div class="slider-readout">
+          <span class="readout-key">β =</span>
+          <span class="readout-val" id="beta-value">0</span>
+          <span class="readout-max" id="beta-max">/ 100</span>
+        </div>
+      </section>
+
+      <section class="legend-section">
+        <p class="section-heading">State Legend</p>
+        <ul class="legend-list">
+          <li><span class="swatch s1"></span> s₁ — State 1</li>
+          <li><span class="swatch s2"></span> s₂ — State 2</li>
+          <li><span class="swatch s3"></span> s₃ — State 3</li>
+          <li><span class="swatch inactive"></span> Inactive (all sᵢ = 0)</li>
+          <li><span class="swatch mixed"></span> Mixed / Multi-state</li>
+        </ul>
+      </section>
+
+      <section class="info-section">
+        <p class="section-heading">Selected Tract</p>
+        <div id="tract-info" class="tract-info-box">
+          <p class="tract-placeholder">Click a tract to inspect its state values.</p>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Main map viewport -->
+    <div class="map-container" id="map-container">
+      <div id="leaflet-map"></div>
+      <div class="map-overlay" id="map-overlay">
+        <span id="overlay-message">Loading map data…</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- data.js must come before script.js -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

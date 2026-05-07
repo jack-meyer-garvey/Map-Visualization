@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* =============================================
+   CSS Custom Properties — Warm Parchment Theme
+   ============================================= */
+:root {
+  /* State colors — soft pastels */
+  --s1: #c97b7b;   /* dusty rose  */
+  --s2: #7aab85;   /* sage green  */
+  --s3: #7a9fc4;   /* sky blue    */
+  --inactive: #d8cebc;
+  --mixed-a:  #c97b7b;
+  --mixed-b:  #7a9fc4;
+
+  /* Warm parchment palette */
+  --bg:          #ede5d0;
+  --surface:     #e4dbc5;
+  --surface-2:   #d8cebc;
+  --border:      #c0b298;
+  --text:        #2a2018;
+  --text-dim:    #5a5040;
+  --accent:      #8b6c1a;
+  --accent-glow: rgba(139, 108, 26, 0.2);
+
+  /* Layout */
+  --panel-w:   240px;
+  --top-bar-h: 48px;
+  --radius:    0;
+  --font:      'Courier Prime', 'Courier New', monospace;
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* =============================================
+   Top Bar
+   ============================================= */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--top-bar-h);
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 100;
+}
+
+.title-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+}
+
+.subtitle-label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+  font-style: italic;
+}
+
+.status-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background 0.3s;
+}
+.status-dot.ready  { background: var(--s2); box-shadow: 0 0 5px var(--s2); }
+.status-dot.error  { background: var(--s1); }
+.status-dot.loading {
+  background: var(--s4);
+  animation: pulse 1s infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+/* =============================================
+   Main Layout
+   ============================================= */
+.layout {
+  display: flex;
+  height: 100vh;
+  padding-top: var(--top-bar-h);
+}
+
+/* =============================================
+   Left Panel — compact
+   ============================================= */
+.panel-left {
+  width: var(--panel-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 2px solid var(--border);
+  box-shadow: inset -2px 0 0 rgba(255,255,255,0.45), 2px 0 4px rgba(0,0,0,0.07);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.control-section,
+.legend-section,
+.info-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.55);
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding: 4px 6px;
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.10);
+  cursor: pointer;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--accent);
+}
+
+/* β slider */
+.param-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.param-sym {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.slider-row { margin-bottom: 6px; }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--surface-2);
+  outline: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.12);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 0;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+.slider-readout {
+  font-family: var(--font);
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.readout-max {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 3px;
+}
+
+/* Legend */
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.swatch.s1       { background: var(--s1); }
+.swatch.s2       { background: var(--s2); }
+.swatch.s3       { background: var(--s3); }
+.swatch.inactive { background: var(--inactive); }
+.swatch.mixed {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--mixed-a) 0px, var(--mixed-a) 3px,
+    var(--mixed-b) 3px, var(--mixed-b) 6px
+  );
+}
+
+/* Tract info box */
+.tract-info-box {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.10);
+  padding: 8px 10px;
+  min-height: 60px;
+}
+
+.tract-placeholder {
+  color: var(--text-dim);
+  font-size: 10px;
+  font-style: italic;
+}
+
+.tract-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tract-info-row:last-child { border-bottom: none; }
+.tract-info-key { color: var(--text-dim); }
+.tract-info-val { color: var(--text); font-family: var(--font); }
+
+/* =============================================
+   Map Container
+   ============================================= */
+.map-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#leaflet-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Tract polygon base style */
+.tract {
+  stroke: #9a8a72;
+  stroke-width: 0.7px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+/* Map overlay (loading / error) */
+.map-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(237, 229, 208, 0.90);
+  font-size: 12px;
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.map-overlay.hidden { opacity: 0; }
+
+/* Leaflet attribution */
+.leaflet-control-attribution {
+  font-size: 8px !important;
+  background: rgba(237, 229, 208, 0.8) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--font) !important;
+}
